@@ -16,7 +16,7 @@ import json
 from pathlib import Path
 
 # Build paths inside the project like this: BASE_DIR / 'subdir'.
-BASE_DIR = Path(__file__).resolve().parent.parent
+BASE_DIR = Path(__file__).resolve().parent.parent.parent
 
 
 # Quick-start development settings - unsuitable for production
@@ -49,7 +49,9 @@ DJANGO_APPS = (
     
 
 #Aplicaciones propias
-LOCAL_APPS = ()
+LOCAL_APPS = (
+    'applications.users',
+)
 
 #Aplicaciones de terceros
 THIRD_PARTY_APPS = ()
@@ -104,6 +106,10 @@ AUTH_PASSWORD_VALIDATORS = [
         'NAME': 'django.contrib.auth.password_validation.NumericPasswordValidator',
     },
 ]
+
+#Para usar el modelo de usuario creado
+AUTH_USER_MODEL = 'users.User'
+
 
 # Internationalization
 # https://docs.djangoproject.com/en/6.0/topics/i18n/
